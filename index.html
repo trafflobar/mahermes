@@ -21,7 +21,6 @@
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--dark-bg);
-            /* Сложный радиальный фон для глубины */
             background-image: radial-gradient(circle at 50% 0%, #111827 0%, #030712 60%, #000000 100%);
             color: white;
             overflow-x: hidden;
@@ -31,7 +30,6 @@
         
         .mono-font { font-family: 'JetBrains Mono', monospace; }
 
-        /* Фоновые светящиеся пятна (Ambient Blobs) */
         .ambient-blob {
             position: absolute;
             border-radius: 50%;
@@ -50,7 +48,6 @@
             100% { transform: translate(30px, 50px) scale(1.1); }
         }
 
-        /* Продвинутый Glassmorphism */
         .glass-panel {
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
@@ -59,7 +56,6 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         }
 
-        /* Свечение текста (Neon Text) */
         .neon-text-green {
             color: var(--neon-green);
             text-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 20px rgba(0, 255, 136, 0.3);
@@ -69,9 +65,6 @@
             text-shadow: 0 0 10px rgba(0, 225, 255, 0.5);
         }
 
-        /* -----------------------------------------
-           АНИМИРОВАННЫЕ КИБЕР-КАРТОЧКИ ИГР
-           ----------------------------------------- */
         .cyber-card {
             position: relative;
             border-radius: 1.25rem;
@@ -81,35 +74,27 @@
             background: rgba(10, 15, 25, 0.5);
         }
 
-        /* Вращающийся градиент */
         .cyber-card::before {
             content: '';
             position: absolute;
             top: -50%; left: -50%; width: 200%; height: 200%;
-            background: conic-gradient(
-                transparent, 
-                transparent 70%, 
-                rgba(0, 255, 136, 0.4), 
-                var(--neon-cyan)
-            );
+            background: conic-gradient(transparent, transparent 70%, rgba(0, 255, 136, 0.4), var(--neon-cyan));
             animation: spin 4s linear infinite;
             z-index: -2;
             opacity: 0.5;
             transition: opacity 0.3s, animation-duration 0.3s;
         }
 
-        /* Внутреннее стекло, перекрывающее цент градиента */
         .cyber-card::after {
             content: '';
             position: absolute;
-            inset: 1px; /* Толщина анимированной рамки */
-            background: rgba(13, 17, 26, 0.85); /* Полупрозрачный фон поверх анимации */
+            inset: 1px;
+            background: rgba(13, 17, 26, 0.85);
             backdrop-filter: blur(12px);
             border-radius: inherit;
             z-index: -1;
         }
 
-        /* Hover эффекты карточки */
         .cyber-card:hover {
             transform: translateY(-6px) scale(1.02);
             box-shadow: 0 15px 35px -10px rgba(0, 255, 136, 0.25);
@@ -117,20 +102,14 @@
         
         .cyber-card:hover::before {
             opacity: 1;
-            animation-duration: 1.5s; /* Ускоряем вращение при наведении */
-            background: conic-gradient(
-                transparent, 
-                transparent 60%, 
-                var(--neon-green), 
-                var(--neon-cyan)
-            );
+            animation-duration: 1.5s;
+            background: conic-gradient(transparent, transparent 60%, var(--neon-green), var(--neon-cyan));
         }
 
         @keyframes spin {
             100% { transform: rotate(360deg); }
         }
 
-        /* Кнопка генерации сигнала */
         .btn-generate {
             position: relative;
             background: linear-gradient(135deg, rgba(0,255,136,0.2), rgba(0,225,255,0.2));
@@ -152,11 +131,9 @@
             text-shadow: 0 0 8px rgba(255,255,255,0.8);
         }
 
-        @keyframes shine {
-            100% { left: 200%; }
-        }
+        @keyframes shine { 100% { left: 200%; } }
 
-        /* Пульсирующая зеленая кнопка в карточках */
+        /* NEON GREEN PULSE for game cards */
         @keyframes neon-pulse-green {
             0% { 
                 box-shadow: 0 0 5px rgba(0, 255, 136, 0.2), inset 0 0 5px rgba(0, 255, 136, 0.1); 
@@ -176,7 +153,7 @@
             border: 1px solid var(--neon-green);
         }
 
-        /* Пульсирующая синяя кнопка регистрации */
+        /* NEON BLUE PULSE for deposit button */
         @keyframes neon-pulse-blue {
             0% { 
                 box-shadow: 0 0 10px rgba(37, 99, 235, 0.4); 
@@ -191,7 +168,6 @@
             animation: neon-pulse-blue 1.2s infinite alternate ease-in-out;
         }
 
-        /* Линия сканера */
         @keyframes scan {
             0% { top: -10%; opacity: 0; }
             10% { opacity: 1; }
@@ -199,32 +175,22 @@
             100% { top: 110%; opacity: 0; }
         }
         .scanner-line {
-            position: absolute;
-            width: 100%;
-            height: 2px;
-            background: var(--neon-cyan);
-            box-shadow: 0 0 15px 3px var(--neon-cyan);
-            animation: scan 2.5s linear infinite;
-            z-index: 10;
+            position: absolute; width: 100%; height: 2px;
+            background: var(--neon-cyan); box-shadow: 0 0 15px 3px var(--neon-cyan);
+            animation: scan 2.5s linear infinite; z-index: 10;
         }
 
-        /* Анимация строк таблицы */
         @keyframes slideInDown {
             from { opacity: 0; transform: translateY(-10px); background: rgba(0,255,136,0.1); }
             to { opacity: 1; transform: translateY(0); background: transparent; }
         }
-        .new-row {
-            animation: slideInDown 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
+        .new-row { animation: slideInDown 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
 
-        /* FAQ Аккордеон */
         .faq-content {
-            max-height: 0;
-            overflow: hidden;
+            max-height: 0; overflow: hidden;
             transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* Кастомный неоновый скроллбар */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
         ::-webkit-scrollbar-thumb { background: #374151; border-radius: 10px; }
@@ -233,12 +199,10 @@
 </head>
 <body class="antialiased flex flex-col relative">
 
-    <!-- Фоновые неоновые элементы -->
     <div class="ambient-blob blob-1"></div>
     <div class="ambient-blob blob-2"></div>
     <div class="ambient-blob blob-3"></div>
 
-    <!-- Верхняя навигация (Glass Panel) -->
     <nav class="glass-panel sticky top-0 z-40 w-full px-3 sm:px-4 py-3 sm:py-4 flex justify-between items-center border-b border-gray-800/60 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
         <div class="flex items-center gap-2 sm:gap-3 cursor-pointer group" onclick="navigate('home')">
             <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 flex items-center justify-center shadow-[0_0_15px_rgba(0,225,255,0.15)] group-hover:border-cyan-500/50 transition-colors">
@@ -258,14 +222,12 @@
         </div>
     </nav>
 
-    <!-- Глобальный баннер -->
     <div class="bg-gradient-to-r from-red-900/0 via-red-900/40 to-red-900/0 border-y border-red-500/20 text-center py-2 text-[10px] sm:text-xs font-black text-red-400 uppercase tracking-[0.2em] flex justify-center items-center gap-2 sm:gap-3 shadow-[0_0_20px_rgba(255,0,0,0.1)] relative z-10 backdrop-blur-sm">
         <i class="fa-solid fa-bolt animate-pulse"></i>
         Seulement 4 places VIP restantes aujourd'hui
         <i class="fa-solid fa-bolt animate-pulse"></i>
     </div>
 
-    <!-- MAIN CONTAINER -->
     <main id="app-container" class="flex-grow w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 relative z-10">
         
         <!-- VIEW: HOME (Game Selection) -->
@@ -279,9 +241,9 @@
                 </p>
             </div>
 
-            <!-- Сетка игр с кнопками Generate -->
+            <!-- ГРИД ИГР -->
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-8" id="games-grid">
-                <!-- Dynamically populated -->
+                <!-- Заполняется через JS -->
             </div>
 
             <!-- ТАБЛИЦА СИГНАЛОВ -->
@@ -290,7 +252,7 @@
                     <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20">
                         <i class="fa-solid fa-radar text-cyan-400 animate-spin-slow text-sm sm:text-base"></i>
                     </div>
-                    <h3 class="text-white font-bold text-lg sm:text-xl tracking-wide">Interceptions Réseau en Direct</h3>
+                    <h3 class="text-white font-bold text-lg sm:text-xl tracking-wide">Interceptions en Direct</h3>
                 </div>
                 
                 <div class="glass-panel rounded-2xl overflow-hidden overflow-x-auto">
@@ -320,22 +282,22 @@
                 
                 <div class="space-y-3">
                     <div class="glass-panel rounded-xl overflow-hidden group">
-                        <button onclick="toggleFaq(this)" class="w-full text-left px-4 sm:px-5 py-3 sm:py-4 text-gray-200 font-bold tracking-wide flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors">
-                            <span class="text-xs sm:text-sm md:text-base">À quelle vitesse vais-je récupérer mon dépôt ?</span>
-                            <i class="fa-solid fa-chevron-down text-gray-500 transition-transform duration-300 group-hover:text-cyan-400 text-xs sm:text-sm"></i>
+                        <button onclick="toggleFaq(this)" class="w-full text-left px-4 sm:px-5 py-3 sm:py-4 text-gray-200 font-bold tracking-wide flex justify-between items-center focus:outline-none hover:bg-white/5 transition-colors text-xs sm:text-sm">
+                            <span>À quelle vitesse vais-je récupérer mon dépôt ?</span>
+                            <i class="fa-solid fa-chevron-down text-gray-500 transition-transform duration-300 group-hover:text-cyan-400"></i>
                         </button>
                         <div class="faq-content bg-black/20">
-                            <p class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-xs sm:text-sm text-gray-400 leading-relaxed font-medium">La plupart de nos utilisateurs VIP doublent leur dépôt dans les 3 à 4 premiers signaux. Nous recommandons de parier prudemment au début pour construire votre capital progressivement.</p>
+                            <p class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-[10px] sm:text-xs text-gray-400 leading-relaxed font-medium">La plupart de nos utilisateurs VIP doublent leur dépôt au cours des 3 à 4 premiers signaux. Nous recommandons de parier prudemment au début.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- ТРАСТ-БЕЙДЖИ -->
-            <div class="flex flex-wrap justify-center gap-4 sm:gap-8 mt-16 sm:mt-20 opacity-50 text-[9px] sm:text-[10px] md:text-xs font-black text-gray-500 uppercase tracking-[0.2em] pb-8 px-2 text-center">
-                <div class="flex items-center gap-1.5 sm:gap-2 drop-shadow-md"><i class="fa-solid fa-shield-halved text-green-500 text-sm sm:text-base"></i> Bouclier Anti-Ban v3.1</div>
-                <div class="flex items-center gap-1.5 sm:gap-2 drop-shadow-md"><i class="fa-solid fa-lock text-cyan-500 text-sm sm:text-base"></i> SSL 256-Bit Sécurisé</div>
-                <div class="flex items-center gap-1.5 sm:gap-2 drop-shadow-md"><i class="fa-solid fa-ghost text-purple-500 text-sm sm:text-base"></i> API Indétectable</div>
+            <!-- TRUST BADGES -->
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-8 mt-16 sm:mt-20 opacity-50 text-[9px] sm:text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] pb-8">
+                <div class="flex items-center gap-2 drop-shadow-md"><i class="fa-solid fa-shield-halved text-green-500 text-sm sm:text-base"></i> Anti-Ban Shield v3.1</div>
+                <div class="flex items-center gap-2 drop-shadow-md"><i class="fa-solid fa-lock text-cyan-500 text-sm sm:text-base"></i> 256-Bit SSL Sécurisé</div>
+                <div class="flex items-center gap-2 drop-shadow-md"><i class="fa-solid fa-ghost text-purple-500 text-sm sm:text-base"></i> API Indétectable</div>
             </div>
         </div>
 
@@ -350,15 +312,15 @@
                     <div class="absolute inset-0 bg-cyan-500/20 blur-2xl rounded-full scale-150"></div>
                 </div>
                 
-                <h2 id="pred-game-title" class="text-3xl sm:text-4xl font-black tracking-tight text-white drop-shadow-lg">NOM DU JEU</h2>
-                <div class="inline-flex items-center gap-2 mt-3 bg-green-500/10 border border-green-500/20 px-4 py-1.5 rounded-full backdrop-blur-md">
+                <h2 id="pred-game-title" class="text-3xl sm:text-4xl font-black tracking-tight text-white drop-shadow-lg">GAME NAME</h2>
+                <div class="inline-flex items-center gap-2 mt-3 bg-green-500/10 border border-green-500/20 px-3 sm:px-4 py-1.5 rounded-full backdrop-blur-md">
                     <i class="fa-solid fa-link text-green-400 text-[10px] sm:text-xs"></i>
                     <p class="neon-text-green mono-font text-[10px] sm:text-xs uppercase tracking-wider font-bold">Socket Sécurisé Connecté</p>
                 </div>
             </div>
 
-            <!-- ТЕРМИНАЛ / РАДАР -->
-            <div class="w-full max-w-md glass-panel rounded-2xl p-1 relative overflow-hidden mb-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-gray-700/50 mx-auto">
+            <!-- ТЕРМИНАЛ -->
+            <div class="w-full max-w-md glass-panel rounded-2xl p-1 relative overflow-hidden mb-6 sm:mb-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-gray-700/50">
                 <div class="scanner-line hidden" id="scanner"></div>
                 
                 <div class="bg-[#050810] rounded-xl p-4 sm:p-5 h-full relative z-10">
@@ -375,16 +337,15 @@
                 </div>
             </div>
 
-            <!-- КНОПКА ГЕНЕРАЦИИ СИГНАЛА -->
-            <button onclick="triggerSignal()" class="btn-generate w-full max-w-md py-3.5 sm:py-4 rounded-xl text-white font-black text-lg sm:text-xl uppercase tracking-widest shadow-2xl transform transition active:scale-95 flex items-center justify-center gap-2 sm:gap-3 mx-auto">
-                <i class="fa-solid fa-bolt text-yellow-300"></i> Générer un Signal
+            <button onclick="triggerSignal()" class="btn-generate w-full max-w-md py-3.5 sm:py-4 rounded-xl text-white font-black text-lg sm:text-xl uppercase tracking-widest shadow-2xl transform transition active:scale-95 flex items-center justify-center gap-3">
+                <i class="fa-solid fa-bolt text-yellow-300"></i> Générer Signal
             </button>
-            <p class="text-gray-500 text-[9px] sm:text-[10px] mt-4 sm:mt-5 uppercase tracking-widest font-bold flex items-center justify-center gap-1.5 sm:gap-2">
-                <i class="fa-solid fa-shield-halved text-green-500"></i> 100% Côté Client Indétectable
+            <p class="text-gray-500 text-[9px] sm:text-[10px] mt-4 sm:mt-5 uppercase tracking-widest font-bold flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-green-500"></i> 100% Indétectable Côté Client
             </p>
         </div>
 
-        <!-- VIEW: ACTIVATION (The Trap Page) -->
+        <!-- VIEW: ACTIVATION -->
         <div id="view-activation" class="hidden w-full min-h-[80vh] flex flex-col pt-4 pb-20 relative z-10">
             <button onclick="navigate('predictor')" class="absolute top-0 left-0 text-gray-400 hover:text-white transition-all flex items-center gap-2 glass-panel px-4 py-2 rounded-xl text-sm font-bold tracking-wide z-10">
                 <i class="fa-solid fa-arrow-left"></i>
@@ -397,21 +358,20 @@
                 </div>
                 <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-2 sm:mb-3 text-white tracking-tight drop-shadow-lg">Accès VIP Requis</h2>
                 <p class="text-gray-400 max-w-xl mx-auto font-medium text-xs sm:text-sm md:text-base leading-relaxed">
-                    Pour intercepter les hashs en direct, vous avez besoin d'une licence active. Choisissez de payer les frais standard ou obtenez-la <span class="neon-text-green font-black uppercase">100% Gratuitement</span> via notre sponsor.
+                    Pour intercepter les hashs en direct, vous avez besoin d'une licence active. Choisissez de payer les frais standard ou obtenez-la <span class="neon-text-green font-black uppercase">100% GRATUITEMENT</span> via notre sponsor.
                 </p>
                 
-                <!-- Таймер брони слота -->
                 <div class="mt-5 sm:mt-6 inline-flex items-center gap-2 sm:gap-3 bg-red-900/20 border border-red-500/40 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full backdrop-blur-md shadow-[0_0_15px_rgba(255,0,0,0.1)]">
                     <i class="fa-solid fa-hourglass-half text-red-400 animate-pulse"></i>
                     <span class="text-red-300 text-[10px] sm:text-xs font-bold uppercase tracking-wide">Place réservée pour: <span id="slot-timer" class="text-white mono-font text-sm sm:text-base ml-1 font-black shadow-black drop-shadow-md">15:00</span></span>
                 </div>
             </div>
 
-            <!-- Сетка тарифов (Decoy Effect) -->
-            <div class="grid md:grid-cols-2 gap-6 lg:gap-8 w-full max-w-4xl mx-auto px-2 sm:px-0">
+            <!-- СЕТКА ТАРИФОВ (РЕВЕРС НА МОБИЛЬНЫХ ДЛЯ КОНВЕРСИИ) -->
+            <div class="flex flex-col-reverse md:grid md:grid-cols-2 gap-6 lg:gap-8 w-full max-w-4xl mx-auto px-2 sm:px-0">
                 
-                <!-- Option 1: The Decoy -->
-                <div class="glass-panel rounded-3xl p-6 sm:p-8 relative flex flex-col opacity-70 hover:opacity-100 transition-opacity duration-300 border-gray-700">
+                <!-- Option 1: The Decoy (Теперь внизу на мобилках) -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 relative flex flex-col opacity-70 hover:opacity-100 transition-opacity duration-300 border-gray-700 mt-4 md:mt-0">
                     <div class="text-center border-b border-gray-800 pb-5 sm:pb-6 mb-5 sm:mb-6">
                         <h3 class="text-gray-400 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] mb-2">Licence Standard</h3>
                         <div class="text-3xl sm:text-4xl font-black text-white tracking-tight">100.00 <span class="text-base sm:text-lg text-gray-500">USDT</span></div>
@@ -428,9 +388,8 @@
                     </a>
                 </div>
 
-                <!-- Option 2: The Target (Free) -->
-                <div class="glass-panel border-green-500/40 rounded-3xl p-5 sm:p-8 relative shadow-[0_0_40px_rgba(0,255,136,0.1)] flex flex-col transform md:-translate-y-4 bg-gradient-to-b from-[rgba(0,255,136,0.05)] to-transparent mt-4 md:mt-0">
-                    <!-- Badge -->
+                <!-- Option 2: The Target (Free - Сверху на мобилках) -->
+                <div class="glass-panel border-green-500/40 rounded-3xl p-5 sm:p-8 relative shadow-[0_0_40px_rgba(0,255,136,0.1)] flex flex-col transform md:-translate-y-4 bg-gradient-to-b from-[rgba(0,255,136,0.05)] to-transparent">
                     <div class="absolute -top-3 sm:-top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-black font-black text-[9px] sm:text-[10px] md:text-xs uppercase px-4 sm:px-5 py-1.5 rounded-full tracking-widest shadow-[0_0_20px_rgba(0,255,136,0.4)] w-max">
                         Fortement Recommandé
                     </div>
@@ -471,7 +430,6 @@
                             </div>
                             
                             <div class="w-full space-y-2.5 sm:space-y-3" id="deposit-tiers">
-                                <!-- Уровни депозита со стилем кибер-панелей -->
                                 <div id="tier-1" onclick="selectTier(1)" class="cursor-pointer border border-green-500/50 bg-green-500/10 rounded-xl p-3 sm:p-4 transition-all duration-300 transform scale-[1.02] shadow-[0_0_20px_rgba(0,255,136,0.15)] relative overflow-hidden">
                                     <div class="absolute inset-0 bg-gradient-to-r from-transparent via-green-500/5 to-transparent opacity-50"></div>
                                     <div class="flex justify-between items-center mb-2 sm:mb-3 relative z-10">
@@ -497,7 +455,7 @@
                                     </div>
                                     <ul class="text-[10px] sm:text-xs text-gray-400 font-medium space-y-1.5 sm:space-y-2 ml-1">
                                         <li class="flex items-center gap-2"><i class="fa-solid fa-gamepad text-green-400 w-3 sm:w-4"></i> Niveau 1 + Chicken Road & Mines</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-bolt text-yellow-400 w-3 sm:w-4"></i> Synchronisation des données à haut débit</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-bolt text-yellow-400 w-3 sm:w-4"></i> Sync. de Données Haut Débit</li>
                                     </ul>
                                 </div>
 
@@ -518,7 +476,8 @@
                         </div>
                     </div>
 
-                    <a href="https://reffpa.com/L?tag=d_5329943m_21123c_&site=5329943&ad=21123&r=registration" target="_blank" class="btn-deposit-pulse w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-black text-base sm:text-lg py-3.5 sm:py-4 px-4 rounded-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2 sm:gap-3 border border-blue-400/50 mt-auto uppercase tracking-wide">
+                    <!-- ПУЛЬСИРУЮЩАЯ СИНЯЯ КНОПКА -->
+                    <a href="https://reffpa.com/L?tag=d_5329943m_21123c_&site=5329943&ad=21123&r=registration" target="_blank" class="btn-deposit-pulse w-full bg-[#3b82f6] hover:bg-[#2563eb] text-white font-black text-base sm:text-lg py-3.5 sm:py-4 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 sm:gap-3 mt-auto uppercase tracking-wide">
                         <i class="fa-solid fa-user-plus text-lg sm:text-xl drop-shadow-md"></i> S'inscrire et Déposer
                     </a>
                     
@@ -540,13 +499,9 @@
         </div>
     </main>
 
-    <!-- Тосты (Уведомления) -->
     <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 flex flex-col gap-3 pointer-events-none sm:w-[350px]"></div>
 
     <script>
-        /* ---------------------------------------------------
-           КОНФИГУРАЦИЯ ДАННЫХ
-        --------------------------------------------------- */
         const games = [
             { id: 'aviator', name: 'Aviator', image: 'https://i.ibb.co.com/Q7hB33tv/aviator.jpg', accuracy: '98.4%' },
             { id: 'mines', name: 'Mines', image: 'https://i.ibb.co.com/mrSMWpNz/images-2.jpg', accuracy: '97.1%' },
@@ -568,7 +523,6 @@
             startDynamicSignals();
         });
 
-        // Аккордеон
         function toggleFaq(button) {
             const content = button.nextElementSibling;
             const icon = button.querySelector('i');
@@ -584,7 +538,6 @@
             }
         }
 
-        // Выбор уровня депозита (Neon Green Style)
         function selectTier(selectedId) {
             const tiers = [1, 2, 3];
             tiers.forEach(id => {
@@ -601,11 +554,9 @@
             });
         }
 
-        /* ---------------------------------------------------
-           РЕНДЕР КАРТОЧЕК ИГР (С КИБЕР-ГРАНИЦАМИ И КНОПКОЙ)
-        --------------------------------------------------- */
         function renderGames() {
             const grid = document.getElementById('games-grid');
+            if(!grid) return;
             grid.innerHTML = games.map(game => {
                 return `
                 <div onclick="openGame('${game.id}')" class="cyber-card group h-[190px] sm:h-[240px] cursor-pointer flex flex-col items-center justify-center text-center p-3 sm:p-5 relative">
@@ -615,10 +566,9 @@
                         </div>
                         <div class="mt-2 sm:mt-3">
                             <h3 class="text-white font-black text-xs sm:text-base tracking-wide drop-shadow-md leading-tight">${game.name}</h3>
-                            <p class="text-[10px] sm:text-xs text-cyan-400 mt-1 font-bold drop-shadow-[0_0_5px_rgba(0,225,255,0.5)]"><i class="fa-solid fa-bullseye"></i> Acc: ${game.accuracy}</p>
+                            <p class="text-[10px] sm:text-xs text-cyan-400 mt-1 font-bold drop-shadow-[0_0_5px_rgba(0,225,255,0.5)]"><i class="fa-solid fa-bullseye"></i> Précision: ${game.accuracy}</p>
                         </div>
                         
-                        <!-- КНОПКА GENERATE В КАРТОЧКЕ (Неоновый пульс) -->
                         <div class="w-full mt-auto pb-1">
                             <button class="btn-game-pulse w-full py-1.5 sm:py-2 rounded-lg text-[10px] sm:text-xs font-black uppercase tracking-widest transition-transform duration-300 group-hover:scale-[1.05]">
                                 <i class="fa-solid fa-bolt mr-1"></i> Générer
@@ -648,7 +598,10 @@
         function openGame(gameId) {
             currentGame = games.find(g => g.id === gameId);
             document.getElementById('pred-game-title').innerText = currentGame.name.toUpperCase();
-            document.getElementById('pred-game-icon').innerHTML += `
+            
+            const iconEl = document.getElementById('pred-game-icon');
+            iconEl.innerHTML = `
+                <div class="absolute inset-0 bg-cyan-500/20 blur-2xl rounded-full scale-150"></div>
                 <img src="${currentGame.image}" alt="${currentGame.name}" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-[2rem] shadow-[0_0_40px_rgba(0,225,255,0.3)] border-2 border-white/10 relative z-10">
             `;
             navigate('predictor');
@@ -710,7 +663,7 @@
             const radarArea = document.getElementById('radar-area');
 
             if(btn) {
-                btn.innerHTML = '<i class="fa-solid fa-bolt text-yellow-300"></i> Générer un Signal';
+                btn.innerHTML = '<i class="fa-solid fa-bolt text-yellow-300"></i> Générer Signal';
                 btn.style.opacity = '1';
             }
             if(scanner) scanner.classList.add('hidden');
@@ -722,8 +675,6 @@
                     <p class="text-gray-500 text-xs sm:text-sm max-w-[250px] font-medium leading-relaxed px-2">Algorithme initialisé. Cliquez sur générer pour intercepter la prochaine graine.</p>
                 `;
             }
-            // Clear icon so it doesn't duplicate on re-entry
-            document.getElementById('pred-game-icon').innerHTML = '<div class="absolute inset-0 bg-cyan-500/20 blur-2xl rounded-full scale-150"></div>';
         }
 
         function copyText(elementId) {
@@ -744,9 +695,6 @@
             }, 3500);
         }
 
-        /* ---------------------------------------------------
-           ДИНАМИЧЕСКАЯ ТАБЛИЦА (Кибер-стиль)
-        --------------------------------------------------- */
         function getStatusHtml(isMiss) {
             return isMiss 
                 ? '<div class="inline-block bg-red-500/10 text-red-500 px-2 sm:px-3 py-1 rounded border border-red-500/30 text-[9px] sm:text-[10px] font-black tracking-widest uppercase shadow-[0_0_10px_rgba(239,68,68,0.2)]">Échec</div>' 
@@ -755,6 +703,7 @@
 
         function generateRecentSignals() {
             const tbody = document.getElementById('signals-table-body');
+            if(!tbody) return;
             const results = [];
             for(let i=0; i<6; i++) {
                 const isMiss = Math.random() > 0.80;
@@ -814,13 +763,14 @@
                     const name = names[Math.floor(Math.random() * names.length)];
                     const amount = amounts[Math.floor(Math.random() * amounts.length)];
                     const game = fakeGames[Math.floor(Math.random() * fakeGames.length)];
-                    showToast(`<b class="text-white">${name}</b> vient de gagner ${amount}$ sur ${game}!`, 'win');
+                    showToast(`<b class="text-white">${name}</b> vient d'intercepter ${amount}$ sur ${game}!`, 'win');
                 }
             }, Math.floor(Math.random() * 7000) + 8000);
         }
 
         function showToast(message, type = 'default') {
             const container = document.getElementById('toast-container');
+            if(!container) return;
             const toast = document.createElement('div');
             
             let bgClass = 'bg-[#050810]/90 border-gray-700/50';
